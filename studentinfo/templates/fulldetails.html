@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4">
+
+        <!-- Student Information -->
+        <h4 class="text-success mb-3"> STUDENT INFORMATION</h4>
+        <table class="table table-bordered table-striped">
+            <tbody>
+                <tr>
+                    <th>Student Name</th>
+                    <td>{{ student.name }}</td>
+                </tr>
+                <tr>
+                    <th>Roll Number</th>
+                    <td>{{ student.roll_number }}</td>
+                </tr>
+                <tr>
+                    <th>Phone Number</th>
+                    <td>{{ student.phone }}</td>
+                </tr>
+                <tr>
+                    <th>Email Address</th>
+                    <td>{{ student.email }}</td>
+                </tr>
+                <tr>
+                    <th>Branch</th>
+                    <td>{{ student.branch }}</td>
+                </tr>
+                <tr>
+                    <th>Section</th>
+                    <td>{{ student.section }}</td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>{{ student.address }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Marks Section -->
+        <h4 class="text-success mt-4 mb-3">Marks</h4>
+        <table class="table table-bordered table-striped">
+            <tbody>
+                <tr>
+                    <th style="width: 30%;">Java</th>
+                    <td>{{ student.java_marks }}</td>
+                </tr>
+                <tr>
+                    <th>Data Networks</th>
+                    <td>{{ student.data_network_marks }}</td>
+                </tr>
+                <tr>
+                    <th>Web Development</th>
+                    <td>{{ student.web_development_marks }}</td>
+                </tr>
+                <tr>
+                    <th>Database</th>
+                    <td>{{ student.database_marks }}</td>
+                </tr>
+                <tr>
+                    <th>Python</th>
+                    <td>{{ student.python_marks }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Report Section -->
+        <h4 class="text-success mt-4 mb-3">Report</h4>
+        <table class="table table-bordered table-striped">
+            <tbody>
+                <tr>
+                    <th style="width: 30%;">Total Marks</th>
+                    <td>{{ student.total }}</td>
+                </tr>
+                <tr>
+                    <th>Average</th>
+                    <td>{{ student.average }}</td>
+                </tr>
+                <tr>
+                    <th>Grade</th>
+                    <td>{{ student.grade }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 text-end">
+            <a href="{% url 'updatestudent' student.pk %}" class="btn btn-warning btn-sm">
+                Update
+            </a>
+            <a href="{% url 'deletestudent' student.pk %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
